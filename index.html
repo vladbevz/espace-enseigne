@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espace Enseigne — aperçu de la démo</title>
+  <style>
+    /* Демо-прев'ю: вікно 1512×945 строго по центру на #E0E0E0, масштабується під екран */
+    html, body { margin: 0; height: 100%; background: #e0e0e0; overflow: hidden; }
+    .stage { position: fixed; inset: 0; display: grid; place-items: center; }
+    .frame {
+      width: 1512px; height: 945px;
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22), 0 6px 18px rgba(0, 0, 0, 0.12);
+      transform-origin: center center;
+      background: #0d0a08;
+    }
+    .frame iframe { width: 1512px; height: 945px; border: 0; display: block; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="frame" id="frame">
+      <iframe src="/site/" title="Espace Enseigne — démo" allow="autoplay"></iframe>
+    </div>
+  </div>
+  <script>
+    // Рівні поля навколо: масштаб обираємо так, щоб вікно вміщалося з відступом 4% з кожного боку
+    const f = document.getElementById('frame');
+    function fit() {
+      const pad = Math.min(innerWidth, innerHeight) * 0.04;
+      const s = Math.min((innerWidth - pad * 2) / 1512, (innerHeight - pad * 2) / 945, 1);
+      f.style.transform = `scale(${s})`;
+    }
+    addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>

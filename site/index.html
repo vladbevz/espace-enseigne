@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
+  <!-- Це демо: сторінку не індексуємо -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=1512" />
+  <title>Espace Enseigne — enseignes lumineuses à Nîmes</title>
+  <meta name="description" content="Démo : Espace Enseigne conçoit, fabrique et pose des enseignes lumineuses à Nîmes et partout en France." />
+  <link rel="preload" href="/fonts/BricolageDisplay.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/InstrumentSans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__logo" href="#s1" aria-label="Espace Enseigne — haut de page">
+      <img src="/brand/logo-white.png" alt="Espace Enseigne" width="150" height="64" />
+    </a>
+    <nav class="bar__right">
+      <button class="sound" id="sound" type="button" aria-pressed="false">
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound__label">Son coupé</span>
+      </button>
+      <a class="bar__cta" href="tel:+33466299028">Demander un devis</a>
+    </nav>
+    <div class="bar__progress" aria-hidden="true"><i id="progress"></i></div>
+  </header>
+
+  <div class="loader" id="loader" aria-live="polite">
+    <span class="loader__line"><i id="loadbar"></i></span>
+    <span class="loader__txt">La rue se prépare…</span>
+  </div>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="sec" id="s1" style="--len: 230vh">
+      <div class="pin">
+        <div class="hero">
+          <h1 class="h1"><span class="line">Votre rue,</span> <span class="line">avant la lumière.</span></h1>
+          <p class="lede">Espace Enseigne conçoit, fabrique et pose vos enseignes lumineuses à Nîmes et partout en France.</p>
+          <a class="btn" href="tel:+33466299028"><span>Demander un devis</span><em>04 66 29 90 28</em></a>
+        </div>
+        <div class="scrollcue" aria-hidden="true"><span>Faites défiler pour allumer la rue</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- 2. La rue s’allume -->
+    <section class="sec" id="s2" style="--len: 820vh">
+      <div class="pin">
+        <div class="street-head">
+          <h2 class="h2">La rue s’allume.</h2>
+          <p class="note">Six commerces imaginaires, six savoir-faire de l’atelier.</p>
+        </div>
+        <ol class="signs" id="signlist">
+          <li data-i="0"><b>01</b><h3>Lettres boîtiers</h3><p>Chaque lettre est un caisson en aluminium, éclairé de l’intérieur.</p><small>Boulangerie</small></li>
+          <li data-i="1"><b>02</b><h3>Caisson lumineux et drapeau</h3><p>Un caisson en façade, un drapeau perpendiculaire : lisible de face comme du bout de la rue.</p><small>Café</small></li>
+          <li data-i="2"><b>03</b><h3>Croix LED</h3><p>Une matrice de LED programmable, visible de jour comme de nuit.</p><small>Pharmacie</small></li>
+          <li data-i="3"><b>04</b><h3>Néon</h3><p>Un trait de lumière continu, comme une signature.</p><small>Optique</small></li>
+          <li data-i="4"><b>05</b><h3>Affichage dynamique</h3><p>Écrans et bandeaux LED : le message change quand vous le décidez.</p><small>Restaurant</small></li>
+          <li data-i="5"><b>06</b><h3>Vitrophanie et adhésifs</h3><p>Décor et marquage de vitrine : la vitrine devient elle-même une enseigne.</p><small>Fleuriste</small></li>
+        </ol>
+        <p class="hint" id="hint2">Survolez une enseigne pour l’intensifier, cliquez pour l’éteindre ou la rallumer.</p>
+      </div>
+    </section>
+
+    <!-- 3. Anatomie d’une enseigne -->
+    <section class="sec" id="s3" style="--len: 520vh">
+      <div class="pin">
+        <div class="anat">
+          <h2 class="h2">Tout ce que la lumière cache.</h2>
+          <p class="note">Une lettre boîtier, ouverte couche par couche.</p>
+          <div class="switch" role="radiogroup" aria-label="Lumière">
+            <button type="button" role="radio" aria-checked="true" data-light="warm">Blanc chaud</button>
+            <button type="button" role="radio" aria-checked="false" data-light="cold">Blanc froid</button>
+            <button type="button" role="radio" aria-checked="false" data-light="color">Couleur</button>
+          </div>
+          <p class="hint">Faites tourner la lettre à la souris.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. L’atelier -->
+    <section class="sec" id="s4" style="--len: 560vh">
+      <div class="pin">
+        <div class="atelier">
+          <h2 class="h2">De la plaque brute à la façade.</h2>
+          <ul class="facts" id="facts">
+            <li>700 m² d’atelier</li>
+            <li>Usinage CNC 3,80 × 2,20 m</li>
+            <li>Presse plieuse 120 tonnes</li>
+            <li>Étude, fabrication, pose et maintenance</li>
+          </ul>
+        </div>
+        <ol class="steps" id="steps" aria-hidden="true">
+          <li>Tôle d’aluminium</li><li>Fraisage</li><li>Pliage</li><li>Soudure</li><li>Câblage LED</li><li>Lettre finie</li>
+        </ol>
+        <p class="render-note">Rendu 3D réalisé pour cette démo : illustration du procédé, pas une prise de vue de l’atelier.</p>
+      </div>
+    </section>
+
+    <!-- 5. La croix -->
+    <section class="sec" id="s5" style="--len: 560vh">
+      <div class="pin">
+        <div class="croix">
+          <h2 class="h2">La croix de pharmacie, notre spécialité.</h2>
+          <ul class="croix__facts">
+            <li id="cf1">Plus de <strong>1 200</strong> croix installées</li>
+            <li id="cf2">Plus de <strong>10 ans</strong> d’expérience</li>
+          </ul>
+          <p class="mode" id="crossmode">Heure</p>
+          <p class="hint">Passez la souris sur la croix : la matrice garde la trace de la lumière.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. À votre tour -->
+    <section class="sec" id="s6" style="--len: 300vh">
+      <div class="pin pin--end">
+        <div class="tour">
+          <h2 class="h2">Il ne manque que la vôtre.</h2>
+          <label class="field">
+            <span>Le nom de votre commerce</span>
+            <input id="shopname" type="text" maxlength="18" value="Votre nom ici" placeholder="Votre nom ici" autocomplete="off" spellcheck="false" />
+            <em id="count">13 / 18</em>
+          </label>
+          <div class="switch" role="radiogroup" aria-label="Style d’enseigne" id="styles">
+            <button type="button" role="radio" aria-checked="true" data-style="boitiers">Lettres boîtiers</button>
+            <button type="button" role="radio" aria-checked="false" data-style="neon">Néon</button>
+            <button type="button" role="radio" aria-checked="false" data-style="caisson">Caisson</button>
+          </div>
+          <div class="contact">
+            <a class="btn" href="tel:+33466299028"><span>Demander un devis</span><em>04 66 29 90 28</em></a>
+          </div>
+        </div>
+        <footer class="foot">
+          <p class="clients"><span>Ils nous font confiance</span> Airbus · SNCF · Dassault Systèmes · Daher · Lidl · McArthurGlen</p>
+          <p class="legal">Espace Enseigne · Nîmes, Gard · <a href="tel:+33466299028">04 66 29 90 28</a> · Commerces de la rue imaginaires · Démo non indexée</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* Espace Enseigne — демо. Інтерфейс спокійний: яскраві кольори дають лише вивіски. */
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/Bricolage-var.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage Display';
+  src: url('/fonts/BricolageDisplay.woff2') format('woff2');
+  font-weight: 760;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/InstrumentSans-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0e0b09;
+  --ink-2: #17120e;
+  --ivory: #f2e7d5;
+  --muted: #b3a493;
+  --line: rgba(242, 231, 213, 0.18);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  color: var(--ivory);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+#gl {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh;
+  display: block;
+  z-index: 0;
+}
+
+/* ---------- шапка ---------- */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 56px;
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.bar__logo img { display: block; width: 132px; height: auto; opacity: 0.92; }
+.bar__right { display: flex; align-items: center; gap: 28px; }
+.bar__cta {
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s;
+}
+.bar__cta:hover { border-color: var(--ivory); }
+.bar__progress { position: absolute; left: 56px; right: 56px; bottom: 0; height: 1px; background: rgba(242, 231, 213, 0.08); }
+.bar__progress i { display: block; height: 100%; width: 100%; background: rgba(242, 231, 213, 0.55); transform-origin: 0 0; transform: scaleX(0); }
+
+.sound {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 8px 0; cursor: pointer;
+  font-size: 14px; color: var(--muted);
+}
+.sound__bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.sound__bars i { display: block; width: 2px; height: 3px; background: currentColor; transition: height 0.3s; }
+.sound[aria-pressed='true'] { color: var(--ivory); }
+.sound[aria-pressed='true'] .sound__bars i { animation: bars 1.1s ease-in-out infinite; }
+.sound[aria-pressed='true'] .sound__bars i:nth-child(2) { animation-delay: -0.4s; }
+.sound[aria-pressed='true'] .sound__bars i:nth-child(3) { animation-delay: -0.8s; }
+@keyframes bars { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+/* ---------- завантаження ---------- */
+.loader {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: var(--ink);
+  transition: opacity 0.9s var(--ease), visibility 0.9s;
+  font-size: 14px; color: var(--muted);
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader__line { width: 220px; height: 1px; background: rgba(242, 231, 213, 0.12); overflow: hidden; }
+.loader__line i { display: block; height: 100%; width: 100%; background: var(--ivory); transform-origin: 0 0; transform: scaleX(0); transition: transform 0.3s; }
+
+/* ---------- секції ---------- */
+main { position: relative; z-index: 2; }
+.sec { position: relative; height: var(--len); }
+.pin {
+  position: sticky; top: 0;
+  height: 100vh; width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pin a, .pin button, .pin input, .pin label { pointer-events: auto; }
+
+.h1, .h2 {
+  font-family: 'Bricolage Display', 'Bricolage', sans-serif;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+.h1 { font-size: 118px; line-height: 0.92; }
+.h1 .line { display: block; }
+.h2 { font-size: 66px; line-height: 0.98; max-width: 640px; }
+.lede { font-size: 21px; line-height: 1.45; max-width: 520px; margin: 28px 0 36px; color: var(--ivory); opacity: 0.88; }
+.note { color: var(--muted); margin: 16px 0 0; font-size: 18px; max-width: 460px; }
+.hint { color: var(--muted); font-size: 14px; margin: 0; }
+
+.btn {
+  display: inline-flex; align-items: baseline; gap: 18px;
+  padding: 17px 28px 16px;
+  background: var(--ivory); color: var(--ink);
+  border-radius: 999px;
+  text-decoration: none; font-weight: 600; font-size: 17px;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s;
+  box-shadow: 0 0 0 rgba(255, 190, 110, 0);
+}
+.btn em { font-style: normal; font-weight: 500; font-size: 15px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(255, 190, 110, 0.28); }
+
+/* затемнення під текстом, щоб він читався поверх сцени (без «скла») */
+.pin::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(70% 90% at 0% 100%, rgba(10, 7, 5, 0.72), rgba(10, 7, 5, 0) 70%);
+  opacity: var(--scrim, 1);
+  pointer-events: none;
+}
+
+/* 1. hero */
+.hero { position: absolute; left: 72px; bottom: 96px; width: 780px; }
+.hero .h1 .line { will-change: transform, opacity; }
+.scrollcue {
+  position: absolute; right: 72px; bottom: 64px;
+  display: flex; align-items: center; gap: 16px;
+  font-size: 13px; color: var(--muted);
+}
+.scrollcue i { display: block; width: 1px; height: 54px; background: linear-gradient(var(--muted), transparent); animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* 2. вулиця */
+.street-head { position: absolute; left: 72px; top: 128px; }
+.signs { list-style: none; margin: 0; padding: 0; position: absolute; left: 72px; bottom: 92px; width: 600px; height: 240px; }
+.signs li {
+  position: absolute; left: 0; bottom: 0; width: 100%;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+}
+.signs li.is-on { opacity: 1; transform: none; }
+.signs b { display: block; font-family: 'Bricolage Display'; font-weight: 760; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.signs h3 { font-family: 'Bricolage Display'; font-weight: 760; font-size: 48px; line-height: 1; letter-spacing: -0.02em; margin: 0 0 14px; }
+.signs p { margin: 0 0 10px; font-size: 18px; max-width: 470px; opacity: 0.88; }
+.signs small { font-size: 14px; color: var(--muted); }
+#hint2 { position: absolute; right: 72px; bottom: 92px; max-width: 260px; text-align: right; transition: opacity 0.5s; }
+
+/* 3. анатомія */
+.anat { position: absolute; left: 72px; top: 128px; }
+.anat .hint { margin-top: 18px; }
+.switch { display: inline-flex; gap: 4px; margin-top: 30px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+.switch button {
+  border: 0; background: none; cursor: pointer;
+  padding: 9px 18px; border-radius: 999px; font-size: 15px; color: var(--muted);
+  transition: background 0.3s, color 0.3s;
+}
+.switch button[aria-checked='true'] { background: var(--ivory); color: var(--ink); }
+.switch button:hover:not([aria-checked='true']) { color: var(--ivory); }
+
+#labels { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+#labels svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#labels .lbl {
+  position: absolute; left: 0; top: 0;
+  font-size: 16px; font-weight: 600; white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(14,11,9,0.8); transform: translate(-9999px, 0);
+  opacity: 0; transition: opacity 0.4s;
+}
+
+/* 4. цех */
+.atelier { position: absolute; left: 72px; top: 128px; }
+.facts { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 460px; width: 900px; }
+.facts li {
+  position: absolute; left: 0; top: 0;
+  font-family: 'Bricolage Display'; font-weight: 760; font-size: 58px; line-height: 1; letter-spacing: -0.02em;
+  opacity: 0; transform: translateY(30px); transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+.facts li.is-on { opacity: 1; transform: none; }
+.steps { list-style: none; margin: 0; padding: 0; position: absolute; left: 72px; right: 72px; bottom: 64px; display: flex; gap: 0; border-top: 1px solid var(--line); }
+.steps li { flex: 1; padding-top: 14px; font-size: 14px; color: var(--muted); position: relative; transition: color 0.4s; }
+.steps li::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--ivory); transform-origin: 0 0; transform: scaleX(var(--p, 0)); }
+.steps li.is-on { color: var(--ivory); }
+.render-note { position: absolute; right: 72px; top: 136px; max-width: 300px; text-align: right; font-size: 13px; color: var(--ivory); opacity: 0.82; text-shadow: 0 1px 8px rgba(14,11,9,0.9); margin: 0; }
+
+/* 5. хрест */
+.croix { position: absolute; left: 72px; top: 128px; width: 520px; }
+.croix__facts { list-style: none; margin: 34px 0 0; padding: 0; }
+.croix__facts li { font-size: 22px; padding: 14px 0; border-top: 1px solid var(--line); opacity: 0.35; transition: opacity 0.5s; }
+.croix__facts li.is-on { opacity: 1; }
+.croix__facts strong { font-family: 'Bricolage Display'; font-weight: 760; font-size: 28px; letter-spacing: -0.01em; }
+.mode { margin: 34px 0 10px; font-family: 'Bricolage Display'; font-weight: 760; font-size: 15px; color: #7dffa6; letter-spacing: 0.01em; min-height: 1.4em; }
+
+/* 6. вивіска відвідувача */
+.pin--end {
+  pointer-events: none;
+  /* колонка: футер завжди під блоком з полем і кнопкою, навіть на низькому вікні */
+  display: flex; flex-direction: column; box-sizing: border-box;
+  padding: 136px 72px 30px;
+}
+.tour { position: relative; width: 560px; flex: none; }
+.field { display: block; margin-top: 40px; position: relative; }
+.field span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.field input {
+  width: 100%;
+  background: none; border: 0; border-bottom: 1px solid rgba(242, 231, 213, 0.4);
+  color: var(--ivory);
+  font-family: 'Bricolage Display'; font-weight: 760; font-size: 40px; letter-spacing: -0.015em;
+  padding: 4px 70px 10px 0; outline: none;
+  transition: border-color 0.3s;
+}
+.field input:focus { border-color: var(--ivory); }
+.field em { position: absolute; right: 0; bottom: 16px; font-style: normal; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contact { margin-top: 40px; }
+.foot {
+  position: relative; margin-top: auto; flex: none;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 40px;
+  border-top: 1px solid var(--line); padding-top: 16px;
+  font-size: 14px; color: var(--muted);
+  pointer-events: auto;
+}
+.foot p { margin: 0; }
+.clients { color: var(--ivory); }
+.clients span { color: var(--muted); margin-right: 14px; }
+.legal a { text-decoration: none; }
+.pin--end .tour { margin-bottom: 28px; }
+
+/* невисокі вікна: стискаємо фінальну секцію, щоб усе вміщалося без накладань */
+@media (max-height: 820px) {
+  .pin--end { padding-top: 124px; padding-bottom: 22px; }
+  .pin--end .h2 { font-size: 52px; }
+  .pin--end .field { margin-top: 26px; }
+  .pin--end .field input { font-size: 34px; }
+  .pin--end .switch { margin-top: 20px; }
+  .pin--end .contact { margin-top: 24px; }
+}
+@media (max-height: 660px) {
+  .pin--end { padding-top: 116px; padding-bottom: 16px; }
+  .pin--end .h2 { font-size: 40px; }
+  .pin--end .field { margin-top: 16px; }
+  .pin--end .field span { margin-bottom: 4px; }
+  .pin--end .field input { font-size: 28px; padding-bottom: 6px; }
+  .pin--end .switch { margin-top: 14px; }
+  .pin--end .contact { margin-top: 16px; }
+  .pin--end .tour { margin-bottom: 16px; }
+  .foot { font-size: 13px; padding-top: 10px; }
+}
+
+/* видимість текстових блоків керує GSAP; стартовий стан */
+[data-reveal] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollcue i, .sound__bars i { animation: none !important; }
+  .signs li, .facts li { transition: opacity 0.3s; transform: none; }
+}

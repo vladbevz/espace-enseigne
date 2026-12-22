@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+# локальні налаштування MCP (шляхи цієї машини)
+.mcp.json
+# кадри рендера Blender (285 МБ) — готове відео лежить у public/video
+blender/render/
+blender/__pycache__/
+*.blend1
+# скриншоти перевірок
+shots/
